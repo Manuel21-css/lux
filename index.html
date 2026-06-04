@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LashLux — Eyelash & Eyebrow Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Request received — we'll confirm shortly!</div>
+
+<!-- FLOATING CTA -->
+<a href="#booking" class="float-cta" id="floatCta">Book Appointment</a>
+
+<!-- ── MOBILE MENU ──────────────────────────────────────────── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#booking" onclick="closeMobile()" style="color: var(--rose-light);">Book Now</a>
+</div>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">LashLux</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Book Now</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-deco"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="line"></div>
+      <span>Premium Lash & Brow Studio</span>
+    </div>
+
+    <h1 class="hero-title">
+      Define Your<br>
+      <em>Natural Beauty</em>
+    </h1>
+
+    <p class="hero-text">
+      Expert eyelash extensions, brow lamination, and specialist treatments — crafted for the woman who refuses to compromise on quality.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-primary">Book Your Session</a>
+      <a href="#services" class="btn btn-ghost">View Services</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="500">0</span>
+        <div class="hero-stat-label">Happy<br>Clients</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="8">0</span>
+        <div class="hero-stat-label">Service<br>Offerings</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="98">0</span>
+        <div class="hero-stat-label">Client<br>Satisfaction %</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-side">
+    <div class="hero-card">
+      <div class="hero-card-icon">✨</div>
+      <div>
+        <div class="hero-card-title">Premium Extensions</div>
+        <div class="hero-card-sub">Mink · Silk · Hybrid · Volume</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🌿</div>
+      <div>
+        <div class="hero-card-title">Brow Artistry</div>
+        <div class="hero-card-sub">Lamination · Tinting · Shaping</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">⭐</div>
+      <div>
+        <div class="hero-card-title">Certified Technicians</div>
+        <div class="hero-card-sub">Trained · Insured · Experienced</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">📅</div>
+      <div>
+        <div class="hero-card-title">Easy Booking</div>
+        <div class="hero-card-sub">Online · Same-day · Flexible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ──────────────────────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Lash Extensions</span><span class="dot">✦</span>
+    <span>Brow Lamination</span><span class="dot">✦</span>
+    <span>Lash Lift & Tint</span><span class="dot">✦</span>
+    <span>Brow Shaping</span><span class="dot">✦</span>
+    <span>Volume Lashes</span><span class="dot">✦</span>
+    <span>Hybrid Sets</span><span class="dot">✦</span>
+    <span>Brow Tinting</span><span class="dot">✦</span>
+    <span>Refill Treatments</span><span class="dot">✦</span>
+    <!-- duplicated for seamless loop -->
+    <span>Lash Extensions</span><span class="dot">✦</span>
+    <span>Brow Lamination</span><span class="dot">✦</span>
+    <span>Lash Lift & Tint</span><span class="dot">✦</span>
+    <span>Brow Shaping</span><span class="dot">✦</span>
+    <span>Volume Lashes</span><span class="dot">✦</span>
+    <span>Hybrid Sets</span><span class="dot">✦</span>
+    <span>Brow Tinting</span><span class="dot">✦</span>
+    <span>Refill Treatments</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ── ABOUT STRIP ──────────────────────────────────────────── -->
+<div id="about-strip">
+  <div class="about-strip-text reveal">
+    <p class="label">About LashLux</p>
+    <h2 class="section-title">Where Precision Meets Artistry</h2>
+    <p>LashLux is a specialist eyelash and eyebrow studio dedicated to enhancing your natural features with skill, care, and the finest quality products. Every treatment is tailored to your face shape, lifestyle, and personal style.</p>
+    <p style="margin-top:0.8rem;">Our certified technicians bring years of hands-on experience and a passion for detail — because we believe every client deserves to leave feeling extraordinary.</p>
+
+    <div class="about-features">
+      <div class="about-feature">
+        <div class="about-feature-icon">🏆</div>
+        <div>
+          <h4>Certified Artists</h4>
+          <p>Fully trained and certified beauty technicians</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">💎</div>
+        <div>
+          <h4>Premium Products</h4>
+          <p>Only the finest lash and brow materials used</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🌸</div>
+        <div>
+          <h4>Safe & Hygienic</h4>
+          <p>Strict hygiene protocols for every treatment</p>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">💬</div>
+        <div>
+          <h4>Free Consultation</h4>
+          <p>We discuss your look before every appointment</p>
+        </div>
+      </div>
+    </div>
+    <a href="#booking" class="btn btn-primary" style="margin-top:2rem;">Book a Free Consultation</a>
+  </div>
+
+  <div class="about-strip-visual reveal reveal-delay-2">
+    <div class="about-img-placeholder">
+      <!-- <p style="font-size:1.1rem;letter-spacing:0.1em;color:var(--rose);">LashLux Studio</p>
+      <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--rose-light);font-family:var(--ff-body);">Your Photo Here</p> -->
+    </div>
+    <div class="about-badge">
+      <span class="about-badge-num">500+</span>
+      <span class="about-badge-label">Clients Served</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SERVICES ─────────────────────────────────────────────── -->
+<section id="services">
+  <div class="section-intro reveal">
+    <p class="label">What We Offer</p>
+    <h2 class="section-title">Our Services</h2>
+    <p>Every treatment is performed with precision and care, tailored to bring out the best version of you. Browse our full menu below.</p>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════
+  SERVICE CARD BACKGROUND IMAGES — HOW TO SET YOURS
+  ═══════════════════════════════════════════════════
+  Each card has a style="background-image: url('...')" attribute.
+  Replace the filename inside url('...') with your actual image filename.
+  Make sure your images are in the SAME FOLDER as this HTML file.
+
+  Current image filenames expected (rename yours to match, or update below):
+    classic-lash.jpg     volume-lash.jpg     hybrid-lash.jpg     lash-lift.jpg
+    brow-lamination.jpg  brow-shaping.jpg    lash-refill.jpg     lash-brow-combo.jpg
+  ═══════════════════════════════════════════════════
+  -->
+  <div class="services-grid">
+
+    <!-- 1. Classic Lash Extensions -->
+    <div class="service-card reveal reveal-delay-1">
+     <div class="service-card-bg" style="background-image: url('Assets/lola-azizada-Ijm3pAxILa8-unsplash.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Classic Lash Extensions</h3>
+        <p>A single extension applied to each natural lash, creating a natural, mascara-like effect. Perfect for first-timers or those who prefer a subtle, polished look.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦8,000</span>
+          <span class="service-duration">⏱ 90 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 2. Volume Lash Extensions -->
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-card-bg" style="background-image: url('Assets/bermix-studio-CqEGy4zAmbI-unsplash.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Volume Lash Extensions</h3>
+        <p>Multiple ultra-fine extensions fanned onto each lash for a full, glamorous, feathery look. Ideal for special occasions or everyday drama.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦14,000</span>
+          <span class="service-duration">⏱ 2 hrs</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 3. Hybrid Lash Set -->
+    <div class="service-card reveal reveal-delay-3">
+     <div class="service-card-bg" style="background-image: url('Assets/rune-enstad-cowLgyb63c4-unsplash.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Hybrid Lash Set</h3>
+        <p>A blend of classic and volume techniques for a textured, wispy look that sits beautifully between natural and dramatic. Our most popular set.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦11,000</span>
+          <span class="service-duration">⏱ 100 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 4. Lash Lift & Tint -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-card-bg" style="background-image: url('Assets/hybridlashset.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Lash Lift & Tint</h3>
+        <p>Lifts your natural lashes from the root and tints them for a wide-eyed, mascara-free effect. Results last 6–8 weeks with zero daily maintenance.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦7,500</span>
+          <span class="service-duration">⏱ 60 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 5. Brow Lamination -->
+    <div class="service-card reveal reveal-delay-2">
+       <div class="service-card-bg" style="background-image: url('Assets/browlamination.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Brow Lamination</h3>
+        <p>Restructures and sets your brow hairs upward for a fluffy, brushed-up look. Defines your brows and keeps them in place for up to 8 weeks.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦6,500</span>
+          <span class="service-duration">⏱ 50 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 6. Brow Shaping & Tinting -->
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-card-bg" style="background-image: url('Assets/browshapingandtinting.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Brow Shaping & Tinting</h3>
+        <p>Expert brow mapping, shaping, and tinting to perfectly frame your face. Includes a full consultation on shape and colour to suit your features.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦4,000</span>
+          <span class="service-duration">⏱ 45 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 7. Lash Infill / Refill -->
+    <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-bg" style="background-image: url('Assets/lashinfillandrefill.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Lash Infill / Refill</h3>
+        <p>Maintain your lash extensions with a regular infill appointment every 2–3 weeks. Keeps your set looking full and fresh between full sets.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦5,000</span>
+          <span class="service-duration">⏱ 60 min</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+    <!-- 8. Lash & Brow Combo -->
+    <div class="service-card reveal reveal-delay-2">
+       <div class="service-card-bg" style="background-image: url('Assets/ernesto-norman-R5CX8XDQLV0-unsplash.jpg');"></div>
+      <div class="service-card-overlay"></div>
+      <div class="service-card-content">
+        <h3>Lash & Brow Combo</h3>
+        <p>Get both lash and brow treatments in one luxurious session. Our best-value treatment — a complete eye refresh from a single appointment.</p>
+        <div class="service-meta">
+          <span class="service-price">From ₦16,000</span>
+          <span class="service-duration">⏱ 2.5 hrs</span>
+        </div>
+        <a href="#booking" class="service-link">Book this service →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── GALLERY ──────────────────────────────────────────────── -->
+<section id="gallery">
+  <div class="section-intro reveal">
+    <p class="label" style="color:var(--gold)">Our Work</p>
+    <h2 class="section-title" style="color:var(--white)">Before &amp; After Gallery</h2>
+    <p>Real results from real clients — images and videos of our work, straight from the studio.</p>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════════════
+  HOW TO ADD YOUR OWN IMAGES & VIDEOS:
+  ─────────────────────────────────────────────────────────
+  IMAGES:  Replace the <div class="slide-placeholder ..."> block inside
+           each .slide with:
+           <img src="your-photo.jpg" alt="description">
+
+  VIDEOS:  Replace the placeholder block with:
+           <video autoplay muted loop playsinline>
+             <source src="your-video.mp4" type="video/mp4">
+           </video>
+           Also add <div class="slide-video-badge">Video</div>
+           and keep the .slide-overlay and .slide-caption divs.
+
+  ADD MORE SLIDES: Duplicate any <div class="slide"> block,
+  update the caption text, and add a matching thumbnail button
+  in the .slider-thumbs section below.
+  ═══════════════════════════════════════════════════════════
+  -->
+
+  <div class="slider-outer reveal">
+
+    <!-- Progress bar -->
+    <div class="slider-progress" id="sliderProgress"></div>
+
+    <!-- Slides track -->
+    <div class="slider-track" id="sliderTrack">
+
+      <!-- SLIDE 1 — Image placeholder -->
+      <div class="slide active" data-type="image">
+        <div class="slide-placeholder sp-1">
+          <img src="Assets/browlamination.jpg" alt="Classic Lash Extensions">
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Lash Extensions</div>
+          <h3>Classic Full Set</h3>
+          <p>Natural, mascara-like finish — perfect for everyday elegance</p>
+        </div>
+        <div class="slider-counter"><span id="slideCurrentNum">1</span> / <span id="slideTotalNum">6</span></div>
+      </div>
+
+      <!-- SLIDE 2 — Video placeholder -->
+      <div class="slide" data-type="video">
+        <div class="slide-placeholder sp-2">
+          <div class="slide-placeholder-icon">🎬</div>
+          <div class="slide-placeholder-title">Volume Lash Application</div>
+          <div class="slide-placeholder-sub">Replace with your video</div>
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-video-badge">Video</div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Behind the Scenes</div>
+          <h3>Volume Lash Application</h3>
+          <p>Watch the transformation unfold in real time</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — Image placeholder -->
+      <div class="slide" data-type="image">
+        <div class="slide-placeholder sp-3">
+          <img src="Assets/bermix-studio-CqEGy4zAmbI-unsplash.jpg" alt="Classic Lash Extensions">
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Brow Treatments</div>
+          <h3>Brow Lamination</h3>
+          <p>Fluffy, defined brows that stay perfect for up to 8 weeks</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — Video placeholder -->
+      <div class="slide" data-type="video">
+        <div class="slide-placeholder sp-4">
+          <div class="slide-placeholder-icon">🎬</div>
+          <div class="slide-placeholder-title">Lash Lift Process</div>
+          <div class="slide-placeholder-sub">Replace with your video</div>
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-video-badge">Video</div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Lash Lift &amp; Tint</div>
+          <h3>The Lash Lift Experience</h3>
+          <p>See how we curl and tint your natural lashes to perfection</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 — Image placeholder -->
+      <div class="slide" data-type="image">
+        <div class="slide-placeholder sp-5">
+          <img src="Assets/hybridlashset.jpg" alt="Classic Lash Extensions">
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Hybrid Set</div>
+          <h3>Wispy Hybrid Extensions</h3>
+          <p>The perfect blend of natural and dramatic</p>
+        </div>
+      </div>
+
+      <!-- SLIDE 6 — Image placeholder -->
+      <div class="slide" data-type="image">
+        <div class="slide-placeholder sp-6">
+           <img src="Assets/browshapingandtinting.jpg" alt="Classic Lash Extensions">
+        </div>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-caption-tag">Brow Artistry</div>
+          <h3>Brow Shaping &amp; Tinting</h3>
+          <p>Expertly framed brows tailored to your face shape</p>
+        </div>
+      </div>
+
+    </div><!-- /slider-track -->
+
+    <!-- Arrow controls -->
+    <button type="button" class="slider-arrow prev" id="sliderPrev" aria-label="Previous slide">&#8592;</button>
+    <button type="button" class="slider-arrow next" id="sliderNext" aria-label="Next slide">&#8594;</button>
+
+  </div><!-- /slider-outer -->
+
+</section>
+
+<!-- ── PROCESS ──────────────────────────────────────────────── -->
+<section id="process">
+  <div class="section-intro reveal" style="margin-bottom:0">
+    <p class="label">How It Works</p>
+    <h2 class="section-title">Your LashLux Experience</h2>
+    <p>From your first message to your final mirror check — we've made every step effortless.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">01</div>
+      <h4>Book Online</h4>
+      <p>Choose your service, pick a date and time that suits you, and fill in your details — all in under two minutes.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">02</div>
+      <h4>Consultation</h4>
+      <p>We begin every appointment with a brief consultation to understand your style, natural features, and goals.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">03</div>
+      <h4>Your Treatment</h4>
+      <p>Relax while our certified technician performs your treatment with precision and premium products.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-num">04</div>
+      <h4>Love Your Look</h4>
+      <p>Leave feeling incredible. We'll send aftercare tips and a reminder for your next infill or treatment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ──────────────────────────────────────────────── -->
+<section id="reviews">
+  <div class="section-intro reveal">
+    <p class="label">Client Love</p>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p>Don't just take our word for it — here's what real LashLux clients have to say about their experience.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Absolutely obsessed with my lashes! I've been to a few places before but LashLux is on a completely different level. The attention to detail is incredible and they last so much longer.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Adaeze O.</div>
+          <div class="review-date">Volume Set · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">My brow lamination looked so natural and clean. I wake up every morning and my brows are just perfect. The technician really took time to understand what I wanted. Will never go anywhere else.</p>
+      <div class="review-author">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Chisom B.</div>
+          <div class="review-date">Brow Lamination · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I was nervous about lash extensions for the first time but the consultation put me completely at ease. The lash lift was painless and I'm completely converted. Already booked my next appointment!</p>
+      <div class="review-author">
+        <div class="review-avatar">F</div>
+        <div>
+          <div class="review-name">Funmi A.</div>
+          <div class="review-date">Lash Lift & Tint · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ──────────────────────────────────────────────── -->
+<section id="booking">
+  <div class="booking-info">
+    <p class="label">Reserve Your Spot</p>
+    <h2 class="section-title">Book Your Appointment</h2>
+    <p>Ready to transform your look? Fill in the form and we'll confirm your appointment within 2 hours. Can't wait? Message us directly on WhatsApp.</p>
+
+    <div class="booking-detail">
+      <div class="booking-detail-icon">📍</div>
+      <span>123 Beauty Lane, Victoria Island, Lagos</span>
+    </div>
+    <div class="booking-detail">
+      <div class="booking-detail-icon">📞</div>
+      <span>+234 814 180 0635</span>
+    </div>
+    <div class="booking-detail">
+      <div class="booking-detail-icon">🕐</div>
+      <span>Mon – Sat: 9am – 7pm &nbsp;|&nbsp; Sun: 11am – 5pm</span>
+    </div>
+    <div class="booking-detail">
+      <div class="booking-detail-icon">⚡</div>
+      <span>Confirmation within 2 hours of booking</span>
+    </div>
+
+    <a href="https://wa.me/2348141800635" class="whatsapp-btn" target="_blank" style="margin-top:2rem;display:inline-flex;">
+      <span>💬</span> WhatsApp Us Directly
+    </a>
+  </div>
+
+  <div class="booking-form" id="bookingFormWrap">
+    <!--
+      ══════════════════════════════════════════════════
+      EMAIL SETUP — FORMSPREE (Free, takes 2 minutes)
+      ══════════════════════════════════════════════════
+      1. Go to https://formspree.io and create a FREE account
+      2. Click "New Form" → name it "LashLux Bookings"
+      3. Copy your unique Form ID (e.g. xpzvwgkr)
+      4. Replace YOUR_FORMSPREE_ID in the action below with it
+      Every booking will then be emailed to asuzuchidera1234@gmail.com
+      ══════════════════════════════════════════════════
+    -->
+    <form id="bookingForm"
+          action="https://formspree.io/f/xjgznjke"
+          method="POST"
+          onsubmit="submitBooking(event)">
+
+      <!-- Formspree control fields -->
+      <input type="hidden" name="_replyto"  id="hiddenReply">
+      <input type="hidden" name="_subject"  value="🌸 New LashLux Booking Request!">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="First Name" id="fieldFirstName" placeholder="Adaeze" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="Last Name" id="fieldLastName" placeholder="Okafor" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="Phone Number" id="fieldPhone" placeholder="+234 814 180 0635" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="Email" id="fieldEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Services <span style="color:rgba(255,255,255,0.3);font-size:0.65rem;letter-spacing:0.1em;text-transform:none;font-weight:300;">— select one or more</span></label>
+
+        <div class="service-picker" id="servicePicker">
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Classic Lash Extensions">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Classic Lash Extensions</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦8,000</span>
+                <span class="sp-duration">⏱ 90 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Volume Lash Extensions">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Volume Lash Extensions</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦14,000</span>
+                <span class="sp-duration">⏱ 2 hrs</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Hybrid Lash Set">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Hybrid Lash Set</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦11,000</span>
+                <span class="sp-duration">⏱ 100 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Lash Lift &amp; Tint">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Lash Lift &amp; Tint</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦7,500</span>
+                <span class="sp-duration">⏱ 60 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Brow Lamination">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Brow Lamination</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦6,500</span>
+                <span class="sp-duration">⏱ 50 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Brow Shaping &amp; Tinting">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Brow Shaping &amp; Tinting</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦4,000</span>
+                <span class="sp-duration">⏱ 45 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Lash Infill / Refill">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Lash Infill / Refill</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦5,000</span>
+                <span class="sp-duration">⏱ 60 min</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="service-picker-item" onclick="toggleService(this)">
+            <input type="checkbox" name="Services" value="Lash &amp; Brow Combo">
+            <span class="sp-box">✓</span>
+            <span class="sp-info">
+              <span class="sp-name">Lash &amp; Brow Combo</span>
+              <span class="sp-meta">
+                <span class="sp-price">From ₦16,000</span>
+                <span class="sp-duration">⏱ 2.5 hrs</span>
+              </span>
+            </span>
+          </label>
+
+        </div><!-- end .service-picker -->
+
+        <!-- Live total -->
+        <div class="sp-total">
+          <span class="sp-total-label">Estimated Total</span>
+          <span class="sp-total-amount" id="spTotal">₦0</span>
+        </div>
+        <p class="sp-hint">Final price confirmed at your appointment. Prices shown are starting rates.</p>
+
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" name="Preferred Date" id="fieldDate" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select name="Preferred Time" id="fieldTime" required>
+            <option value="" disabled selected>Select time</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Additional Notes (optional)</label>
+        <textarea name="Notes" id="fieldNotes" placeholder="Any allergies, preferences, or questions..."></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submitBtn">Request Appointment →</button>
+      <p class="form-notice">After submitting, you will be taken to WhatsApp to send your booking directly to the studio. We confirm within 2 hours.</p>
+    </form>
+
+    <div class="booking-success" id="bookingSuccess">
+      <div class="check">✓</div>
+      <h3>You're all set!</h3>
+      <p>Your request has been received. We'll confirm your appointment within 2 hours via WhatsApp or phone call.</p>
+      <a href="#services" class="btn btn-ghost" style="margin-top:1rem;">Explore More Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-intro reveal">
+    <p class="label">Find Us</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <p>We'd love to hear from you. Walk in, call, or message us on WhatsApp.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-items">
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <h4>Our Location</h4>
+          <p>123 Beauty Lane<br>Victoria Island, Lagos<br>Nigeria</p>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-1">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <h4>Phone & WhatsApp</h4>
+          <a href="tel:+2348141800635">+234 814 180 0635</a>
+          <a href="https://wa.me/2348141800635" target="_blank" style="color:var(--rose);margin-top:4px;">Chat on WhatsApp →</a>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-2">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:asuzuchidera1234@gmail.com">asuzuchidera1234@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-3">
+        <div class="contact-item-icon">🕐</div>
+        <div>
+          <h4>Opening Hours</h4>
+          <div class="hours-table">
+            <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 7:00 PM</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11:00 AM – 5:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/2348141800635" target="_blank" class="whatsapp-btn reveal">
+        <span>💬</span> Message Us on WhatsApp
+      </a>
+    </div>
+
+      <div class="reveal reveal-delay-2">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.3754886926727!2d3.2507305740463814!3d6.600171222269577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9a84a9f9a833%3A0xce681d26c8d5f9ef!2s4%20Adeyemi%20Obe%20Cl%2C%20Idimu%2C%20Lagos%20102213%2C%20Lagos%2C%20Nigeria!5e0!3m2!1sen!2snl!4v1780477484042!5m2!1sen!2snl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">LashLux</span>
+      <p>A specialist eyelash and eyebrow studio dedicated to precision, quality, and making every client feel extraordinary.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Classic Extensions</a></li>
+        <li><a href="#services">Volume Lashes</a></li>
+        <li><a href="#services">Hybrid Set</a></li>
+        <li><a href="#services">Lash Lift & Tint</a></li>
+        <li><a href="#services">Brow Lamination</a></li>
+        <li><a href="#services">Brow Shaping</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Studio</h5>
+      <ul>
+        <li><a href="#about-strip">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Book</h5>
+      <ul>
+        <li><a href="#booking">Book Online</a></li>
+        <li><a href="https://wa.me/2348141800635">WhatsApp Us</a></li>
+        <li><a href="tel:+2348141800635">Call Us</a></li>
+        <li><a href="#booking">Gift Vouchers</a></li>
+        <li><a href="#booking">Aftercare Guide</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 LashLux Studio. All rights reserved.</span>
+    <span>Victoria Island, Lagos, Nigeria</span>
+    <span>Made with ♥ for beautiful people</span>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
